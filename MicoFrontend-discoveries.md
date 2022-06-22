@@ -1,0 +1,9 @@
+## Welcome to the ACE-Website wiki!
+
+### Create React App MicroFrontends discoveries 
+
+- CRA MF app won't run if remote i.e @ace/common is having different `NODE_ENV` than host i.e. @ace/admintable. Issue happens because of mismatch between `react-jsx-runtime`. For CRA MF to run the `react-jsx-runtime` needs to be same i.e. `react-jsx-runtime.development` or `react-jsx-runtime.production`. 
+
+- In order to avoid the use of `@craco/craco` MicroFrontends is being used in the ACE-Website monorepo. The reason to avoid the use of `@craco/craco` is its weird behaviour during development env. 
+
+- MF is not being used in `@ace/website`, rather `@ace/common` is being used a package from the monorepo and Gatsby compiles imports outside of `./src` without any issues. 
